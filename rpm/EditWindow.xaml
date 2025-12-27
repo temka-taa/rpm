@@ -1,0 +1,49 @@
+﻿<Window x:Class="rpm.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:rpm"
+        mc:Ignorable="d"
+        Title="EditWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Редоктирование Объявления" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Grid.Row="1" Margin="0,0,0,74" Grid.RowSpan="2">
+                <TextBlock Text="Заголовок:" Margin="0,0,0,5"/>
+                <TextBox x:Name="TitleBox" Text="{Binding CurrentAd.Title}"  Margin="0,0,0,15"/>
+
+                <TextBlock Text="Описание:" Margin="0,0,0,5"/>
+                <TextBox x:Name="OpisBox" Text="{Binding CurrentAd.Opis}" Height="120" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Цена (руб):" Margin="0,0,0,5"/>
+                <TextBox x:Name="PriceBox" Text="{Binding CurrentAd.Price}" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Телефон:" Margin="0,0,0,5"/>
+                <TextBox x:Name="PhoneBox" Text="{Binding CurrentAd.PNumb}" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Почта:" Margin="0,0,0,5"/>
+                <TextBox x:Name="EmailBox" Text="{Binding CurrentAd.email}" Margin="0,0,0,15"/>
+
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20">
+            <Button Content="Сохранить" Width="120" Height="40" Margin="0,0,20,0" Click="Save_Click" Background="LightGreen"/>
+            <Button Content="Отмена" Width="100" Height="40" Click="Cancel_Click" Background="IndianRed"/>
+        </StackPanel>
+
+        <Image Grid.Row="1" Grid.Column="1" Source="{Binding CurrentAd.Photo}" Height="160" Stretch="UniformToFill" />
+        <Button Grid.Row="2" Grid.Column="1" Height="40" Width="100" Content="Выбрать фото" Click="ChoosePhoto_Click" Margin="20,20,20,20"/>
+
+    </Grid>
+</Window>
